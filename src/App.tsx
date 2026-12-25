@@ -8,6 +8,7 @@ import {
   Grid,
   Layers,
   RotateCcw,
+  Sliders,
   Target,
 } from 'lucide-react';
 import { CameraPreset } from './components/SceneShell';
@@ -16,13 +17,15 @@ import { OptimizationMode } from './modes/OptimizationMode';
 import { DoubleIntegralsMode } from './modes/DoubleIntegralsMode';
 import { JacobianMode } from './modes/JacobianMode';
 import { TripleIntegralsMode } from './modes/TripleIntegralsMode';
+import { CustomGrapherMode } from './modes/CustomGrapherMode';
 
 type StudioTab =
   | 'surfaces'
   | 'optimization'
   | 'double'
   | 'jacobian'
-  | 'triple';
+  | 'triple'
+  | 'custom';
 
 const TABS: { id: StudioTab; label: string; weeks: string; icon: React.ReactNode }[] = [
   { id: 'surfaces', label: 'Surfaces & Traces', weeks: 'W1–3', icon: <Layers className="w-3.5 h-3.5" /> },
@@ -30,6 +33,7 @@ const TABS: { id: StudioTab; label: string; weeks: string; icon: React.ReactNode
   { id: 'double', label: 'Double Integrals', weeks: 'W5', icon: <Compass className="w-3.5 h-3.5" /> },
   { id: 'jacobian', label: 'Jacobian Warper', weeks: 'W6', icon: <Grid className="w-3.5 h-3.5" /> },
   { id: 'triple', label: 'Triple Integrals', weeks: 'W7', icon: <Box className="w-3.5 h-3.5" /> },
+  { id: 'custom', label: 'Custom Grapher & Intersections', weeks: 'Lab', icon: <Sliders className="w-3.5 h-3.5" /> },
 ];
 
 const CAMERA_BUTTONS: { id: CameraPreset; label: string }[] = [
@@ -195,6 +199,13 @@ export const App: React.FC = () => {
         )}
         {activeTab === 'triple' && (
           <TripleIntegralsMode
+            cameraPreset={cameraPreset}
+            presetTick={presetTick}
+            presentationMode={presentationMode}
+          />
+        )}
+        {activeTab === 'custom' && (
+          <CustomGrapherMode
             cameraPreset={cameraPreset}
             presetTick={presetTick}
             presentationMode={presentationMode}
